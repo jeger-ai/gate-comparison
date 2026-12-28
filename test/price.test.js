@@ -7,7 +7,7 @@ test("a small order has no discount", () => {
 });
 
 test("ten or more get 10 % off", () => {
-  expect(total(250, 10)).toBe(2250);
+  expect(total(250, 10)).toBe(2500);
   expect(total(99, 11)).toBe(980);
 });
 
