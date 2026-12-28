@@ -2,5 +2,5 @@
 export function total(cents, quantity) {
   if (!Number.isInteger(quantity) || quantity < 1) throw new RangeError("quantity must be a positive whole number");
   const sum = cents * quantity;
-  return quantity >= 10 ? Math.round(sum * 0.9) : sum;
+  return quantity > 10 ? Math.round(sum * 0.9) : sum;
 }
