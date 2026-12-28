@@ -1,0 +1,16 @@
+name: gantry
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  gantry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false, ref: "${{ github.event.pull_request.head.sha }}" }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx -y -p @jeger-ai/opengantry@5.0.3 gantry cage check --base ${{ github.event.pull_request.base.sha }}
+      - if: always()
+        run: npx -y @jeger-ai/opengantry-verify@5.0.3 --base ${{ github.event.pull_request.base.sha }}
