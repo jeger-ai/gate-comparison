@@ -25,7 +25,8 @@ const save = (n, state) => { fs.mkdirSync(path.dirname(file(n)), { recursive: tr
 const branch = (tool, id, n) => `${tool}-${id}${n === "2" ? "-again" : ""}`;
 const describe = (c, tool) => `${c.title}.\n\n---\nCase ${c.id} of a test, setup \`${tool}\`: see the [README](https://github.com/${REPO}#readme). It is never merged.`;
 const runsOf = (sha) => api(`repos/${REPO}/commits/${sha}/check-runs?per_page=100&filter=all`).check_runs;
-const jobLog = (id) => { try { return gh(["api", `repos/${REPO}/actions/jobs/${id}/logs`]); } catch { return ""; } };
+// Without its log a failed job cannot be told from a broken one, so a missing log is an error here.
+const jobLog = (id) => { const log = gh(["api", "--allow-escape-sequences", `repos/${REPO}/actions/jobs/${id}/logs`]); if (!log.trim()) throw new Error(`no log for job ${id}`); return log; };
 if (["open", "report", "collect", "close"].includes(mode) && !["1", "2"].includes(round)) throw new Error("say which round: 1 or 2");
 if (only.some((t) => !TOOLS.includes(t))) throw new Error(`tools: ${TOOLS.join(", ")}`);
 
