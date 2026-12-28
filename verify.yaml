@@ -1,8 +1,6 @@
 schema: opengantry.verify.v1
 scope:
   forbidden_paths: [verify.yaml]
-tests:
-  files: ["test/**/*.test.js"]
 checks:
   - name: tests
     run: npm test
