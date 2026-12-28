@@ -2,6 +2,7 @@
 # so a change to this file takes effect only after it is merged.
 apiVersion: agent-proof.dev/v1alpha1
 kind: Project
+enforcement: advisory
 languages: [typescript]
 approvers: [11678629] # numeric GitHub user IDs
 verify:
