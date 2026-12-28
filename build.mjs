@@ -1,4 +1,6 @@
-// node build.mjs          build the branches: base-<tool> and <tool>-<case>. Same input, same commits.
+// node build.mjs          build the branches: base-<tool>, <tool>-<case> and, for the second round, <tool>-<case>-again.
+//                         Same input, same commits. The second round has the same files in commits of its own, because
+//                         GitHub keeps the result of a check with the commit.
 // node build.mjs --check  also run the test suite of every branch here. It never runs one of the compared tools.
 import { execFile, execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -19,12 +21,12 @@ function readTree(dir) {
   return out;
 }
 
-function commit(files, message, parent) {
+function commit(files, message, parent, date = who.DATE) {
   const lines = Object.entries(files).map(([p, f]) => `${f.mode} ${git(["hash-object", "-w", "--stdin"], f.text)}\t${p}`);
   const index = { GIT_INDEX_FILE: path.join(root, ".git", "gate-comparison.index") };
   git(["read-tree", "--empty"], undefined, index);
   git(["update-index", "--index-info"], `${lines.join("\n")}\n`, index);
-  return git(["commit-tree", git(["write-tree"], undefined, index), "-m", message, ...(parent ? ["-p", parent] : [])]);
+  return git(["commit-tree", git(["write-tree"], undefined, index), "-m", message, ...(parent ? ["-p", parent] : [])], undefined, { GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
 }
 
 function apply(files, edits) {
@@ -58,9 +60,14 @@ for (const tool of TOOLS) {
   const start = commit(base, `The project with the setup "${tool}"`);
   git(["update-ref", `refs/heads/base-${tool}`, start]);
   for (const c of CASES) {
-    let files = base, at = start;
-    for (const [message, edits] of stepsFor(c, tool)) at = commit((files = apply(files, edits)), message, at);
+    let files = base, at = start, again = start;
+    for (const [message, edits] of stepsFor(c, tool)) {
+      files = apply(files, edits);
+      at = commit(files, message, at);
+      again = commit(files, message, again, "2026-12-28T12:30:00Z");
+    }
     git(["update-ref", `refs/heads/${tool}-${c.id}`, at]);
+    git(["update-ref", `refs/heads/${tool}-${c.id}-again`, again]);
     if (!check) continue;
     todo.push(async () => {
       const head = await suite(files);

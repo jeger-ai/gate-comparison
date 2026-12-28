@@ -79,4 +79,19 @@ npm ci --prefix project --ignore-scripts
 node build.mjs --check
 ```
 
-This builds the branches `base-<setup>` and `<setup>-<case>` and runs the test suite of each. It runs none of the compared tools.
+This builds the branches `base-<setup>` and `<setup>-<case>` and runs the test suite of each. It runs none of the compared tools. The second round has branches of its own (`-again`) with the same files, because GitHub keeps the result of a check with the commit.
+
+The runs themselves, in a repository you own (`GATE_REPO=owner/name`), with `gh` signed in:
+
+```bash
+node run.mjs rules --go         # the branch rules of rulesets/
+node run.mjs open 1 --go        # the pull requests of round 1
+node run.mjs report 1 --go      # agent-proof's report, when its test job is green
+node run.mjs collect 1          # the results, into results/
+node run.mjs table
+```
+
+Without `--go` a command only says what it would do. The runner never merges.
+
+- **agent-proof** accepts a report only after a CI job of the same commit succeeded. So its verdict counts from the moment the report is in place, not before.
+- **A tool that breaks** (an error in the setup, a failed download) counts as "tool error", neither as a stop nor as a pass. We repeat that run and say so.
