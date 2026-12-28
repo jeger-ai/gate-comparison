@@ -1,0 +1,21 @@
+# agent-proof gate. This file is a gate file: changing it needs owner approval.
+name: agent-proof
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions: {}
+jobs:
+  # Added to what `agent-proof init` wrote, as the header of its vitest.yml describes.
+  vitest:
+    permissions: {contents: read}
+    uses: tym83/agent-proof/.github/workflows/vitest.yml@534ca3b9cdf8473644973b30525b0c13f923d7f9 # v0.6.0
+  verdict:
+    name: agent-proof
+    needs: [vitest]
+    if: ${{ always() }}
+    permissions: {contents: read, pull-requests: read, actions: read}
+    uses: tym83/agent-proof/.github/workflows/acceptance.yml@534ca3b9cdf8473644973b30525b0c13f923d7f9 # v0.6.0
+    with:
+      vitest-tests: agent-proof-vitest

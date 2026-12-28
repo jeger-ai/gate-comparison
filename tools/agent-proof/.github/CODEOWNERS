@@ -1,0 +1,13 @@
+# agent-proof gate files: changes need review by the owner
+/.agent-proof.yaml @jeger-at
+/.agent-proof/ @jeger-at
+/.github/ @jeger-at
+/.claude/ @jeger-at
+/AGENTS.md @jeger-at
+/CLAUDE.md @jeger-at
+Makefile @jeger-at
+*.mk @jeger-at
+/lefthook.yml @jeger-at
+/.golangci.yml @jeger-at
+**/testutil/ @jeger-at
+**/testing/ @jeger-at

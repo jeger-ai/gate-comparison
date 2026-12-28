@@ -1,0 +1,10 @@
+# agent-proof policy. CI reads it from the base commit of each pull request,
+# so a change to this file takes effect only after it is merged.
+apiVersion: agent-proof.dev/v1alpha1
+kind: Project
+languages: [typescript]
+approvers: [11678629] # numeric GitHub user IDs
+verify:
+  command: npm test
+limits:
+  prChangedLines: 400
