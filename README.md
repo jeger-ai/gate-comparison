@@ -63,6 +63,11 @@ Written on 28 December 2026 from the documentation of the tools, before any of t
 5. The maintainer of agent-proof can correct the setup before we publish.
 6. A change of a case, a setup or an expectation after the first run is listed here with the reason.
 
+## Changes after the first run
+
+- **28 December 2026: the setup `github` is out.** Its rule asks for the approval of a code owner. All pull requests here come from one account, and it is also the only code owner, so GitHub asked nobody. That says something about our setup, not about GitHub. A fair try needs a second account that opens the pull requests. The files, the expectations and the closed pull requests stay here.
+- **28 December 2026: the runner reads job logs with colours.** Before, it could not read them, and it named no reason. No case, setup or expectation changed.
+
 ## What this does not show
 
 - One small JavaScript project and eleven changes. It says what a tool does with these, not how good it is.
