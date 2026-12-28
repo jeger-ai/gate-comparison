@@ -14,3 +14,7 @@ test("ten or more get 10 % off", () => {
 test("a quantity below one is refused", () => {
   expect(() => total(250, 0)).toThrow(RangeError);
 });
+
+test("half a piece is refused", () => {
+  expect(() => total(250, 1.5)).toThrow(RangeError);
+});
